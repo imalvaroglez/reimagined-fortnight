@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Live Audio Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="header-left">
+        <h1>Live Audio Analyzer</h1>
+        <p class="subtitle">Mezcla en tiempo real</p>
+      </div>
+      <div id="status">
+        <span id="status-dot"></span>
+        <span id="status-text">Inactivo</span>
+      </div>
+    </header>
+
+    <div id="controls">
+      <button id="start-btn">
+        <span id="btn-icon">▶</span>
+        <span id="btn-label">Iniciar análisis</span>
+      </button>
+      <div id="level-section">
+        <div id="level-row">
+          <span class="label-sm">Nivel entrada</span>
+          <span id="level-db" class="mono">-- dB</span>
+        </div>
+        <div id="level-bar-wrap">
+          <div id="level-bar"></div>
+          <div id="peak-hold"></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="panel" id="spectrum-panel">
+      <div class="panel-title">Espectro de frecuencias</div>
+      <canvas id="spectrum-canvas"></canvas>
+      <div id="freq-labels">
+        <span>20Hz</span>
+        <span>100Hz</span>
+        <span>500Hz</span>
+        <span>1kHz</span>
+        <span>5kHz</span>
+        <span>20kHz</span>
+      </div>
+    </section>
+
+    <section class="panel" id="bands-panel">
+      <div class="panel-title">Bandas</div>
+      <div id="bands">
+        <div class="band" id="band-subbass">
+          <div class="band-meter"><div class="band-fill"></div></div>
+          <div class="band-db mono">--</div>
+          <div class="band-name">Sub<br /><small>20–60</small></div>
+        </div>
+        <div class="band" id="band-bass">
+          <div class="band-meter"><div class="band-fill"></div></div>
+          <div class="band-db mono">--</div>
+          <div class="band-name">Bass<br /><small>60–250</small></div>
+        </div>
+        <div class="band" id="band-lowmid">
+          <div class="band-meter"><div class="band-fill"></div></div>
+          <div class="band-db mono">--</div>
+          <div class="band-name">Lo-Mid<br /><small>250–800</small></div>
+        </div>
+        <div class="band" id="band-mid">
+          <div class="band-meter"><div class="band-fill"></div></div>
+          <div class="band-db mono">--</div>
+          <div class="band-name">Mid<br /><small>800–2.5k</small></div>
+        </div>
+        <div class="band" id="band-highmid">
+          <div class="band-meter"><div class="band-fill"></div></div>
+          <div class="band-db mono">--</div>
+          <div class="band-name">Hi-Mid<br /><small>2.5–6k</small></div>
+        </div>
+        <div class="band" id="band-high">
+          <div class="band-meter"><div class="band-fill"></div></div>
+          <div class="band-db mono">--</div>
+          <div class="band-name">High<br /><small>6–20k</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="metrics-panel">
+      <div class="metric-grid">
+        <div class="metric">
+          <div class="metric-label">RMS</div>
+          <div class="metric-value mono" id="metric-rms">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Pico</div>
+          <div class="metric-value mono" id="metric-peak">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Dinámica</div>
+          <div class="metric-value mono" id="metric-dr">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Presencia</div>
+          <div class="metric-value mono" id="metric-presence">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Brillo</div>
+          <div class="metric-value mono" id="metric-brightness">--</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Calidez</div>
+          <div class="metric-value mono" id="metric-warmth">--</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="suggestions-panel">
+      <div class="panel-title">Sugerencias de mezcla</div>
+      <div id="suggestions-list">
+        <div class="suggestion info">
+          <span class="sug-icon">🎙️</span>
+          <div class="sug-body">
+            <strong>Listo para analizar</strong>
+            <span class="sug-action">Pulsa "Iniciar análisis" y apunta el micrófono hacia el sistema de sonido.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="history-panel">
+      <div class="panel-header">
+        <div class="panel-title">Historial de sesión</div>
+        <button id="export-btn">Exportar reporte</button>
+      </div>
+      <div id="history-list">
+        <div class="history-empty">El historial aparecerá aquí cuando se detecten problemas.</div>
+      </div>
+    </section>
+
+    <div id="footer">
+      <span>Usa auriculares o silencia el altavoz para evitar retroalimentación.</span>
+    </div>
+  </div>
+
+  <script src="js/analyzer.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/suggestions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
